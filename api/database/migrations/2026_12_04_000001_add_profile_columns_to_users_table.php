@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { Schema::table('users',function(Blueprint $t){$t->string('username',50)->unique()->after('name');$t->text('bio')->nullable();$t->string('avatar')->nullable();$t->boolean('is_verified')->default(false);$t->boolean('is_active')->default(true);}); } public function down():void {Schema::table('users',function(Blueprint $t){$t->dropUnique(['username']);$t->dropColumn(['username','bio','avatar','is_verified','is_active']);});} };

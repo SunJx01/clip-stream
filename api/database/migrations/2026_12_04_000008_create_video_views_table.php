@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void {Schema::create('video_views',function(Blueprint $t){$t->id();$t->foreignId('video_id')->constrained()->cascadeOnDelete();$t->foreignId('user_id')->nullable()->constrained()->nullOnDelete();$t->string('session_id',100)->nullable();$t->decimal('watched_seconds',8,2)->default(0);$t->boolean('completed')->default(false);$t->timestamp('viewed_at')->useCurrent();$t->index(['video_id','viewed_at']);});} public function down():void{Schema::dropIfExists('video_views');} };
