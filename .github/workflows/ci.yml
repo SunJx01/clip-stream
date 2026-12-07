@@ -1,0 +1,68 @@
+
+name: ClipStream CI
+
+on:
+  push:
+    branches: [prod]
+  pull_request:
+    branches: [prod]
+
+jobs:
+  frontend-build:
+    name: Build Vue Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+  backend-tests:
+    name: Test Laravel Backend
+    runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, xml, curl
+          coverage: none
+
+      - name: Prepare environment
+        working-directory: api
+        run: cp .env.example .env
+
+      - name: Install Composer dependencies
+        working-directory: api
+        run: composer install --prefer-dist --no-interaction
+
+      - name: Generate application key
+        working-directory: api
+        run: php artisan key:generate --force
+
+      - name: Run Laravel tests
+        working-directory: api
+        run: php artisan test
