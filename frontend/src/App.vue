@@ -29,7 +29,7 @@ async function signOut() {
       <nav>
         <RouterLink to="/" class="nav-item"><Home :size="19"/> For you</RouterLink>
         <RouterLink to="/discover" class="nav-item"><Compass :size="19"/> Discover</RouterLink>
-        <RouterLink to="/following" class="nav-item"><Users :size="19"/> Following</RouterLink>
+        <!-- <RouterLink to="/following" class="nav-item"><Users :size="19"/> Following</RouterLink> -->
         <RouterLink to="/saved" class="nav-item"><Bookmark :size="19"/> Saved</RouterLink>
         <RouterLink to="/upload" class="nav-item"><PlusSquare :size="19"/> Upload</RouterLink>
         <RouterLink to="/profile" class="nav-item"><UserCircle :size="19"/> Profile</RouterLink>

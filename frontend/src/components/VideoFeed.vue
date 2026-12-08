@@ -109,7 +109,7 @@ function share(video) {
       <div class="reel-shade"></div>
       <div class="reel-topline"><span class="live-pill">● CLIPSTREAM</span><span>{{ index + 1 }} / {{ videos.length }}</span></div>
       <div class="reel-copy">
-        <div class="creator-line"><div class="avatar">{{ (video.user?.name || video.creator || 'C').slice(0,1).toUpperCase() }}</div><strong>@{{ video.user?.username || video.username || 'creator' }}</strong><span v-if="video.category" class="category-tag">{{ video.category }}</span></div>
+        <div class="creator-line"><div class="avatar">{{ (video.user?.name || video.creator || 'C').slice(0,1).toUpperCase() }}</div><strong>@{{ video.user?.username || video.username || 'creator' }}</strong><span v-if="video.category" class="category-tag">{{ video.category.name }}</span></div>
         <h2>{{ video.caption || video.title || 'Untitled clip' }}</h2>
         <p>{{ video.description || 'Discover something new on ClipStream.' }}</p>
         <small>▶ {{ Number(video.views_count || video.views || 0).toLocaleString() }} views</small>
@@ -121,10 +121,10 @@ function share(video) {
         <button class="action-button" @click="muted = !muted"><VolumeX v-if="muted"/><Volume2 v-else/><b>{{ muted ? 'Muted' : 'Sound' }}</b></button>
         <button class="action-button" @click="share(video)"><Share2/><b>Share</b></button>
       </div>
-      <div class="reel-controls">
+      <!-- <div class="reel-controls">
         <button @click="move(-1)" aria-label="Previous video">↑</button>
         <button @click="move(1)" aria-label="Next video">↓</button>
-      </div>
+      </div> -->
     </article>
   </div>
   <div class="keyboard-hint">Scroll to explore <kbd>↑</kbd><kbd>↓</kbd> or use your mouse wheel</div>
