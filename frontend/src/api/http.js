@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const baseURL = (import.meta.env.VITE_API_BASE_URL || 'http://10.25.4.87:8099').replace(/\/+$/, '')
+const baseURL = (import.meta.env.VITE_API_BASE_URL || 'https://clipstream-api.politesea-9c359552.italynorth.azurecontainerapps.io').replace(/\/+$/, '')
 const prefix = (import.meta.env.VITE_API_PREFIX || '/api').replace(/^\/?/, '/').replace(/\/+$/, '')
 // console.log('API base URL:', import.meta.env.VITE_API_BASE_URL + import.meta.env.VITE_API_PREFIX)
 // console.log('API base URL:', baseURL + prefix)
